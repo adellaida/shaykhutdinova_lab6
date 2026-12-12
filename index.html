@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Безопасная доска комментариев">
+  <title>Safe Comments — доска комментариев</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Safe Comments — главная">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>safe<span class="brand-light">comments</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Пространство для общения</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY BOARD</div>
+      <h1 id="page-title">Ваши мысли.<br><span>Наш диалог.</span></h1>
+      <p class="intro-text">Оставьте комментарий, поделитесь впечатлением или просто скажите привет. Здесь важно мнение каждого.</p>
+      <div class="intro-decoration" aria-hidden="true">
+        <span class="decoration-circle circle-one"></span>
+        <span class="decoration-circle circle-two"></span>
+        <span class="decoration-star">✳</span>
+      </div>
+    </section>
+
+    <section class="board" aria-label="Доска комментариев">
+      <div class="form-panel">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">НОВАЯ ЗАПИСЬ</div>
+            <h2>Оставить комментарий</h2>
+          </div>
+          <span class="form-icon" aria-hidden="true">✎</span>
+        </div>
+
+        <form id="comment-form" novalidate>
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input id="name" name="name" type="text" placeholder="Например, Аделия"
+                   minlength="2" maxlength="30" autocomplete="name" required>
+            <div class="field-meta"><span>От 2 до 30 символов</span><span id="name-count">0 / 30</span></div>
+          </div>
+
+          <div class="field">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" rows="4" maxlength="200"
+                      placeholder="Напишите, что думаете..." required></textarea>
+            <div class="field-meta"><span>От 1 до 200 символов</span><span id="comment-count">0 / 200</span></div>
+          </div>
+
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+          <button class="submit-button" type="submit">
+            <span>Добавить комментарий</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+        </form>
+        <p class="privacy-note"><span aria-hidden="true">⌑</span> Ваш текст отображается безопасно — как обычный текст.</p>
+      </div>
+
+      <div class="comments-panel">
+        <div class="comments-heading">
+          <div>
+            <div class="section-kicker">ОБСУЖДЕНИЕ</div>
+            <h2>Комментарии <span class="count-badge" id="comments-count">0</span></h2>
+          </div>
+          <span class="sort-label">Сначала новые</span>
+        </div>
+        <div id="comments-list" class="comments-list" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">✧</span>
+            <strong>Пока здесь тихо</strong>
+            <span>Станьте первым, кто оставит комментарий.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>SAFE COMMENTS BOARD</span>
+      <span>Создано для безопасного общения <span aria-hidden="true">♡</span></span>
+    </footer>
+  </main>
+</body>
+</html>
